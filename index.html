@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Van Zyrell Guillermo — Student</title>
+    <meta name="description" content="Portfolio of Van Zyrell Guillermo, Student.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #14171C;
+            --bg-elevated: #1B1F26;
+            --bg-elevated-2: #21262E;
+            --border: rgba(232, 230, 221, 0.10);
+            --border-strong: rgba(232, 230, 221, 0.18);
+            --text: #E8E6DD;
+            --text-muted: #8B92A0;
+            --accent: #E8A33D;
+            --add: #6B9B6E;
+            --add-bg: rgba(107, 155, 110, 0.12);
+            --remove: #C1666B;
+            --remove-bg: rgba(193, 102, 107, 0.12);
+            --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --max-w: 860px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #14171C;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .wrap {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(20, 23, 28, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+            nav .wrap {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 60px;
+            }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+            .logo span {
+                color: var(--accent);
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+            .nav-links a {
+                font-family: var(--font-mono);
+                font-size: 0.85rem;
+                text-decoration: none;
+                color: var(--text-muted);
+                transition: color 0.15s ease;
+            }
+
+                .nav-links a:hover {
+                    color: var(--accent);
+                }
+
+        .nav-links {
+            color: var(--border-strong);
+            margin-right: 2px;
+        }
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0 60px;
+        }
+
+        .prompt-line {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+            .prompt-line .sym {
+                color: var(--add);
+            }
+
+        .hero h1 {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: clamp(2.4rem, 7.5vw, 5rem);
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero .role {
+            margin-top: 18px;
+            font-family: var(--font-mono);
+            font-size: clamp(1rem, 2.4vw, 1.3rem);
+            color: var(--accent);
+        }
+
+        .hero p.tagline {
+            margin-top: 22px;
+            max-width: 52ch;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .hero .actions {
+            margin-top: 36px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            border: 1px solid var(--border-strong);
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #14171C;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                filter: brightness(1.08);
+            }
+
+        .btn-ghost {
+            color: var(--text);
+        }
+
+            .btn-ghost:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+        section {
+            padding: 90px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .section-head h2 {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-head::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .comment-block {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 28px 30px;
+            font-family: var(--font-mono);
+        }
+
+        .comment-block {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+            .comment-block p {
+                font-family: var(--font-sans);
+                font-size: 1.02rem;
+                color: var(--text);
+                margin: 14px 0;
+                max-width: 62ch;
+            }
+
+        .stat-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 1.6rem;
+            color: var(--accent);
+        }
+
+        .stat span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .diff-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+            .diff-card:hover {
+                border-color: var(--border-strong);
+            }
+
+        .diff-file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 22px;
+            background: var(--bg-elevated-2);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+            .diff-file .filename {
+                font-family: var(--font-mono);
+                font-size: 0.92rem;
+                color: var(--text);
+            }
+
+                .diff-file .filename .dim {
+                    color: var(--text-muted);
+                }
+
+        .diff-body {
+            padding: 20px 22px 24px;
+        }
+
+            .diff-body p {
+                color: var(--text-muted);
+                max-width: 62ch;
+                margin-bottom: 16px;
+            }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 3px;
+            background: var(--bg-elevated-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .diff-link {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            text-decoration: none;
+            color: var(--accent);
+            border-bottom: 1px solid transparent;
+        }
+
+            .diff-link:hover {
+                border-bottom-color: var(--accent);
+            }
+
+        .skills-panel {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 30px 32px;
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            overflow-x: auto;
+        }
+
+            .skills-panel .punc {
+                color: var(--text-muted);
+            }
+
+            .skills-panel .key {
+                color: var(--accent);
+            }
+
+        .skill-group {
+            margin-bottom: 4px;
+        }
+
+        .skill-group-title {
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+
+        .skill-group:first-child .skill-group-title {
+            margin-top: 0;
+        }
+
+        .skill-line {
+            padding-left: 24px;
+            color: var(--text);
+        }
+
+            .skill-line .val {
+                color: var(--add);
+            }
+
+        .terminal {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .terminal-head {
+            display: flex;
+            gap: 7px;
+            padding: 12px 16px;
+            background: var(--bg-elevated-2);
+            border-bottom: 1px solid var(--border);
+        }
+
+            .terminal-head span {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: var(--border-strong);
+            }
+
+        .terminal-body {
+            padding: 26px 28px 30px;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+        }
+
+            .terminal-body .in {
+                color: var(--text-muted);
+                margin-bottom: 4px;
+            }
+
+                .terminal-body .in .sym {
+                    color: var(--add);
+                }
+
+            .terminal-body pre {
+                white-space: pre-wrap;
+                word-break: break-word;
+                color: var(--text);
+                font-family: var(--font-mono);
+                margin-bottom: 22px;
+            }
+
+                .terminal-body pre .k {
+                    color: var(--accent);
+                }
+
+                .terminal-body pre .v {
+                    color: var(--text);
+                }
+
+        .contact-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            padding: 40px 0 60px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                gap: 16px;
+            }
+
+                .nav-links a {
+                    font-size: 0.78rem;
+                }
+
+            section {
+                padding: 64px 0;
+            }
+
+            .hero {
+                padding: 60px 0 40px;
+                min-height: auto;
+            }
+
+            .stat-row {
+                gap: 26px;
+            }
+
+            .diff-file {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="wrap">
+            <a href="#top" class="logo"><span>VZG</span></a>
+            <ul class="nav-links">
+                <li>
+                    <a href="#about">about</a>
+                </li>
+                <li>
+                    <a href="#work">work</a>
+                </li>
+                <li>
+                    <a href="#skills">skills</a>
+                </li>
+                <li>
+                    <a href="#contact">contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="wrap">
+            <div class="prompt-line">
+                <span class="sym">➜</span>Hi I'M
+            </div>
+            <h1>Van Zyell Guilllermo</h1>
+            <div class="role">Student</div>
+            <p class="tagline">
+                A dedicated third-year student with a curiosity for technology, aspiring to become a cybersecurity
+                professional learning how the digital world works.
+            </p>
+            <div class="actions">
+                <a href="#work" class="btn btn-primary">View work</a>
+                <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">01 / about</span>
+                <h2>About Me</h2>
+            </div>
+            <div class="comment-block">
+                <p>
+                    I'm a 3rd year student of Cagayan State University. I am committed in learning the knowledge and skills needed to become a cybersecurity professional.
+                    I am interested about technology and want to learn how to protect systems, networks, and data from cyber threats.
+                    Every challenge I face in my studies strengthens my determination to keep improving,
+                    with the goal of one day becoming a successful cybersecurity professional.
+                </p>
+                <div class="stat-row">
+                    <div class="stat">
+                        <b>4</b>
+                        <span>Years Learning</span>
+                    </div>
+                    <div class="stat">
+                        <b>5</b>
+                        <span>Projects</span>
+                    </div>
+                    <div class="stat">
+                        <b>3</b>
+                        <span>Languages frequently use</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">02 / work</span>
+                <h2>Recent Works</h2>
+            </div>
+
+            <article class="diff-card">
+                <div class="diff-file">
+                    <div class="filename">
+                        projects/
+                        <span class="dim">Student Information System</span>
+                    </div>
+                </div>
+                <div class="diff-body">
+                    <p>A student information system designed to manage student data, courses, and grades efficiently.</p>
+                    <div class="tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySql</span>
+                    </div>
+                    <a href="#" class="diff-link">view repository →</a>
+                </div>
+            </article>
+
+            <article class="diff-card">
+                <div class="diff-file">
+                    <div class="filename">
+                        projects/
+                        <span class="dim">Wall</span>
+                    </div>
+                </div>
+                <div class="diff-body">
+                    <p>A responsive website where you can upload your artwork for others to see. A place to showcase creativity and connect with other artists, And a place to buy and sell artworks </p>
+                    <div class="tags">
+                        <span class="tag">Javascript</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">HTML</span>
+                    </div>
+                    <a href="#" class="diff-link">view repository →</a>
+                </div>
+            </article>
+
+            <article class="diff-card">
+                <div class="diff-file">
+                    <div class="filename">
+                        projects/
+                        <span class="dim">Bayeslab</span>
+                    </div>
+                </div>
+                <div class="diff-body">
+                    <p>An interactive web application for calculating and visualizing bayesian probabilities</p>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">Javascript</span>
+                    </div>
+                    <a href="#" class="diff-link">view repository →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">03 / skills</span>
+            </div>
+            <div class="skills-panel">
+                <div>
+                    <span class="punc">{</span>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">
+                        <span class="key">"languages"</span>
+                        <span class="punc">: {</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"Java"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"python"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"JavaScript"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"CSS"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"HTML"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                    </div>
+                    <div class="punc" style="padding-left:24px">},</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">
+                        <span class="key">"Tools"</span>
+                        <span class="punc">: {</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"VS Code"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"Visual Studio"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"IntelliJ"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"Pycharm"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                    </div>
+                    <div class="punc" style="padding-left:24px">},</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">
+                        <span class="key">"A.I"</span>
+                        <span class="punc">: {</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"ChatGPT"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                        <span class="punc">,</span>
+                    </div>
+                    <div class="skill-line">
+                        <span class="key">"claude"</span>
+                        <span class="punc">: </span>
+                        <span class="val">"frequent"</span>
+                    </div>
+                    <div class="punc" style="padding-left:24px">}</div>
+                </div>
+
+                <div>
+                    <span class="punc">}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">04 / contact</span>
+                <h2>get in touch</h2>
+            </div>
+            <div class="terminal">
+                <div class="terminal-head">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="terminal-body">
+                    <div class="in">
+                        <span class="sym">➜</span>
+                    </div>
+                    <pre><span class="k">"email"</span>: <span class="v">"guillermovanzyrell@gmail.comz"</span>,
+<span class="k">"github"</span>: <span class="v">"github.com/ZyrellGuillermo"</span>,
+<span class="k">"linkedin"</span>: <span class="v">"linkedin.com/in/guillermo-van-zyrell"</span>,
+<span class="k">"status"</span>: <span class="v">"open to new opportunities"</span></pre>
+                    <div class="contact-links">
+                        <a href="mailto:guillermovanzyrell@gmail.com.dev" class="btn btn-primary">Email me</a>
+                        <a href="https://github.com/ZyrellGuillermo" class="btn btn-ghost">GitHub</a>
+                        <a href="https://www.linkedin.com/in/guillermo-van-zyrell-820727420/" class="btn btn-ghost">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            built with html &amp; css · © 2026 Van Zyrell Guillermo
+        </div>
+    </footer>
+
+</body>
+</html>
